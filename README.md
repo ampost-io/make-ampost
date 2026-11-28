@@ -42,8 +42,12 @@ Step-by-step guide: [Post to social media from Make](https://ampost.io/how-to/po
   that can write webhooks.
 - **Pickers:** the Platform set, Account and Post ID fields list your sets, accounts and newest 300
   posts; each also takes a mapped ID.
-- **Platform options:** Create a post and Validate a post have fields for YouTube, TikTok,
-  Pinterest, Instagram, Facebook and LinkedIn options, and an advanced JSON field for the rest.
+- **Platform options:** Create a post and Validate a post have a collection per platform with a
+  field for every option the API takes (`options.<platform>.<field>`): per-platform text and first
+  comment, Instagram collaborators and user tags, TikTok interaction and branding toggles, threads
+  on X, Bluesky and Threads, Discord embeds and polls, Telegram send settings, and more. The
+  **Thread** field takes follow-up posts with text and media. An advanced JSON field stays as a
+  fallback; `test/options-coverage.test.mjs` fails when the API gains an option with no field.
 - **Dates** come out as Make dates. Dates inside arrays (a post's platform posts, analytics history)
   stay ISO 8601 text.
 - **Safe retries:** Create a post and Publish a post now take an optional Idempotency key. Map

@@ -204,6 +204,49 @@ describe("post modules", () => {
     for (const name of ["youtube", "tiktok", "pinterest", "instagram", "facebook", "linkedin"]) assert.equal(name in calls[0].body, false);
   });
 
+  it("Create and Validate a post: every platform's option fields reach options.<platform>, and a top-level thread with media", async () => {
+    const thread = [{ text: "Part 2", media: [{ url: "https://media.ampost.io/u/2.jpg", type: "image", altText: "Two" }] }, { text: "Part 3" }];
+    const platformFields = {
+      instagram: {
+        text: "IG",
+        firstComment: "#make",
+        placement: "feed",
+        collaborators: ["alice"],
+        userTags: [{ username: "bob", x: 0.5, y: 0.25, mediaIndex: 0 }],
+      },
+      facebook: { text: "FB", firstComment: "" },
+      linkedin: { text: "LI", firstComment: "More", isReshareDisabledByAuthor: true, articleTitle: "T", articleDescription: "D" },
+      tiktok: { text: "TT", privacyLevel: "SELF_ONLY", consent: true, disableComment: false, autoAddMusic: true, isAigc: false, photoCoverIndex: 1 },
+      threads: { text: "Th", thread: [{ text: "Th 2" }] },
+      twitter: { text: "X", thread: [{ text: "X 2", media: [{ url: "https://media.ampost.io/u/x.mp4", type: "video" }] }] },
+      bluesky: { text: "Bsky", firstComment: "Reply" },
+      discord: {
+        text: "Discord",
+        embeds: [{ title: "Launch", description: "Now live", url: "https://ampost.io", color: "#5865F2", fields: [{ name: "Price", value: "$9", inline: true }] }],
+        username: "Ampost",
+        avatarUrl: "https://ampost.io/icon.png",
+        poll: { question: "Which?", answers: ["A", "B"], durationHours: 48, allowMultiselect: true },
+      },
+      telegram: { text: "TG", parseMode: "HTML", disableNotification: true, protectContent: true, disableLinkPreview: true, sendAsDocument: false },
+      youtube: { text: "Description", firstComment: "Thanks", title: "Video", madeForKids: false },
+      pinterest: { text: "Pin", title: "Pin title" },
+    };
+    for (const id of ["createPost", "validatePost"]) {
+      const { calls } = await run(id, {
+        targets: [{ platforms: ["instagram", "linkedin", "bluesky"] }],
+        text: "All options",
+        media: fields.media,
+        when: "draft",
+        thread,
+        ...platformFields,
+        options: '{"telegram": {"text": "ignored"}}',
+      });
+      assert.deepEqual(calls[0].body.options, platformFields, id);
+      assert.deepEqual(calls[0].body.thread, thread, id);
+      for (const name of Object.keys(platformFields)) assert.equal(name in calls[0].body, false, `${id}: ${name}`);
+    }
+  });
+
   it("Validate a post sends the same body to /api/posts/validate", async () => {
     const { bundles, calls } = await run("validatePost", { ...fields, when: "now" });
     assert.equal(calls[0].url, "https://api.ampost.io/api/posts/validate");

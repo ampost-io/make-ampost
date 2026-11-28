@@ -5,7 +5,7 @@
 		"{{...}}": "{{pick(parameters, 'Idempotency-Key')}}"
 	},
 	"body": {
-		"{{...}}": "{{omit(parameters, 'when', 'scheduledFor', 'options', 'youtube', 'tiktok', 'pinterest', 'instagram', 'facebook', 'linkedin', 'metadata', 'Idempotency-Key')}}",
+		"{{...}}": "{{omit(parameters, 'when', 'scheduledFor', 'options', 'youtube', 'tiktok', 'pinterest', 'instagram', 'facebook', 'linkedin', 'threads', 'twitter', 'bluesky', 'discord', 'telegram', 'metadata', 'Idempotency-Key')}}",
 		"options": {
 			"{{...}}": "{{parseJSON(ifempty(parameters.options, '{}'))}}",
 			"youtube": "{{ifempty(parameters.youtube, get(parseJSON(ifempty(parameters.options, '{}')), 'youtube'))}}",
@@ -13,7 +13,12 @@
 			"pinterest": "{{ifempty(parameters.pinterest, get(parseJSON(ifempty(parameters.options, '{}')), 'pinterest'))}}",
 			"instagram": "{{ifempty(parameters.instagram, get(parseJSON(ifempty(parameters.options, '{}')), 'instagram'))}}",
 			"facebook": "{{ifempty(parameters.facebook, get(parseJSON(ifempty(parameters.options, '{}')), 'facebook'))}}",
-			"linkedin": "{{ifempty(parameters.linkedin, get(parseJSON(ifempty(parameters.options, '{}')), 'linkedin'))}}"
+			"linkedin": "{{ifempty(parameters.linkedin, get(parseJSON(ifempty(parameters.options, '{}')), 'linkedin'))}}",
+			"threads": "{{ifempty(parameters.threads, get(parseJSON(ifempty(parameters.options, '{}')), 'threads'))}}",
+			"twitter": "{{ifempty(parameters.twitter, get(parseJSON(ifempty(parameters.options, '{}')), 'twitter'))}}",
+			"bluesky": "{{ifempty(parameters.bluesky, get(parseJSON(ifempty(parameters.options, '{}')), 'bluesky'))}}",
+			"discord": "{{ifempty(parameters.discord, get(parseJSON(ifempty(parameters.options, '{}')), 'discord'))}}",
+			"telegram": "{{ifempty(parameters.telegram, get(parseJSON(ifempty(parameters.options, '{}')), 'telegram'))}}"
 		},
 		"metadata": "{{if(parameters.metadata, toCollection(ifempty(parameters.metadata, emptyarray), 'key', 'value'), undefined)}}",
 		"scheduledFor": "{{if(parameters.when == 'schedule', parameters.scheduledFor, undefined)}}",

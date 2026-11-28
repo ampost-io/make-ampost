@@ -170,6 +170,19 @@
 		"help": "Used when a target includes YouTube. **Made for kids** is required for YouTube.",
 		"spec": [
 			{
+				"name": "text",
+				"type": "text",
+				"label": "Text",
+				"multiline": true,
+				"help": "Video description for YouTube instead of the post's `text`."
+			},
+			{
+				"name": "firstComment",
+				"type": "text",
+				"label": "First comment",
+				"help": "First comment for this platform instead of the post's `firstComment`; `\"\"` posts none here."
+			},
+			{
 				"name": "title",
 				"type": "text",
 				"label": "Title",
@@ -250,6 +263,13 @@
 		"help": "Used when a target includes TikTok. **Privacy** and **Consent** are required unless you send it as an inbox draft.",
 		"spec": [
 			{
+				"name": "text",
+				"type": "text",
+				"label": "Text",
+				"multiline": true,
+				"help": "Text for this platform instead of the post's `text`."
+			},
+			{
 				"name": "privacyLevel",
 				"type": "select",
 				"label": "Privacy",
@@ -284,6 +304,60 @@
 				"type": "boolean",
 				"label": "Send as an inbox draft",
 				"help": "The creator finishes the post in the TikTok app."
+			},
+			{
+				"name": "disableComment",
+				"type": "boolean",
+				"label": "Disable comments",
+				"help": "Omitted or `true`: comments off; `false`: on."
+			},
+			{
+				"name": "disableDuet",
+				"type": "boolean",
+				"label": "Disable duet",
+				"help": "Video only. Omitted or `true`: off."
+			},
+			{
+				"name": "disableStitch",
+				"type": "boolean",
+				"label": "Disable stitch",
+				"help": "Video only. Omitted or `true`: off."
+			},
+			{
+				"name": "videoCoverTimestampMs",
+				"type": "uinteger",
+				"label": "Video cover frame (ms)",
+				"help": "Video frame used as the cover, in milliseconds."
+			},
+			{
+				"name": "photoCoverIndex",
+				"type": "uinteger",
+				"label": "Photo cover index",
+				"help": "Index of the photo used as the cover. Default 0."
+			},
+			{
+				"name": "autoAddMusic",
+				"type": "boolean",
+				"label": "Auto add music",
+				"help": "Photo posts only."
+			},
+			{
+				"name": "brandContentToggle",
+				"type": "boolean",
+				"label": "Paid partnership",
+				"help": "Paid partnership (promotes a third party). Not with SELF_ONLY."
+			},
+			{
+				"name": "brandOrganicToggle",
+				"type": "boolean",
+				"label": "Promotes own business",
+				"help": "Promotes the creator's own business."
+			},
+			{
+				"name": "isAigc",
+				"type": "boolean",
+				"label": "AI-generated",
+				"help": "Video only: AI-generated."
 			}
 		]
 	},
@@ -293,6 +367,13 @@
 		"label": "Pinterest options",
 		"help": "Used when a target includes Pinterest.",
 		"spec": [
+			{
+				"name": "text",
+				"type": "text",
+				"label": "Text",
+				"multiline": true,
+				"help": "Pin description for Pinterest instead of the post's `text`."
+			},
 			{
 				"name": "title",
 				"type": "text",
@@ -319,6 +400,19 @@
 		"help": "Used when a target includes Instagram.",
 		"spec": [
 			{
+				"name": "text",
+				"type": "text",
+				"label": "Text",
+				"multiline": true,
+				"help": "Text for this platform instead of the post's `text`."
+			},
+			{
+				"name": "firstComment",
+				"type": "text",
+				"label": "First comment",
+				"help": "First comment for this platform instead of the post's `firstComment`; `\"\"` posts none here."
+			},
+			{
 				"name": "placement",
 				"type": "select",
 				"label": "Placement",
@@ -341,6 +435,84 @@
 					}
 				],
 				"help": "Default: from the media (one image: feed, several: carousel, a video: reel)."
+			},
+			{
+				"name": "collaborators",
+				"type": "array",
+				"label": "Collaborators",
+				"validate": {
+					"maxItems": 3
+				},
+				"help": "Up to 3 collaborators, invited to show the post on their profiles. Not on stories.",
+				"spec": {
+					"type": "text",
+					"label": "Username",
+					"validate": {
+						"pattern": "^[A-Za-z0-9._]{1,30}$"
+					}
+				}
+			},
+			{
+				"name": "userTags",
+				"type": "array",
+				"label": "User tags",
+				"help": "People tagged, up to 20 per media item (`mediaIndex`, default 0). `x`, `y` (0-1 from top left) required on images, optional on stories, none on reels.",
+				"spec": [
+					{
+						"name": "username",
+						"type": "text",
+						"label": "Username",
+						"required": true,
+						"validate": {
+							"pattern": "^[A-Za-z0-9._]{1,30}$"
+						},
+						"help": "Username, without @."
+					},
+					{
+						"name": "x",
+						"type": "number",
+						"label": "X",
+						"validate": {
+							"min": 0,
+							"max": 1
+						},
+						"help": "From the left, 0-1."
+					},
+					{
+						"name": "y",
+						"type": "number",
+						"label": "Y",
+						"validate": {
+							"min": 0,
+							"max": 1
+						},
+						"help": "From the top, 0-1."
+					},
+					{
+						"name": "mediaIndex",
+						"type": "uinteger",
+						"label": "Media index",
+						"help": "Media item, 0-based. Default 0."
+					}
+				]
+			},
+			{
+				"name": "coverUrl",
+				"type": "url",
+				"label": "Reel cover URL",
+				"help": "Reels: cover image, a public https JPEG. Or `thumbOffset`."
+			},
+			{
+				"name": "thumbOffset",
+				"type": "uinteger",
+				"label": "Reel cover frame (ms)",
+				"help": "Reels: cover frame, ms from the start."
+			},
+			{
+				"name": "shareToFeed",
+				"type": "boolean",
+				"label": "Share reel to feed",
+				"help": "Reels: also show in the feed grid. Default true."
 			}
 		]
 	},
@@ -350,6 +522,19 @@
 		"label": "Facebook options",
 		"help": "Used when a target includes Facebook.",
 		"spec": [
+			{
+				"name": "text",
+				"type": "text",
+				"label": "Text",
+				"multiline": true,
+				"help": "Text for this platform instead of the post's `text`."
+			},
+			{
+				"name": "firstComment",
+				"type": "text",
+				"label": "First comment",
+				"help": "First comment for this platform instead of the post's `firstComment`; `\"\"` posts none here."
+			},
 			{
 				"name": "placement",
 				"type": "select",
@@ -379,6 +564,19 @@
 		"help": "Used when a target includes LinkedIn.",
 		"spec": [
 			{
+				"name": "text",
+				"type": "text",
+				"label": "Text",
+				"multiline": true,
+				"help": "Text for this platform instead of the post's `text`."
+			},
+			{
+				"name": "firstComment",
+				"type": "text",
+				"label": "First comment",
+				"help": "First comment for this platform instead of the post's `firstComment`; `\"\"` posts none here."
+			},
+			{
 				"name": "visibility",
 				"type": "select",
 				"label": "Visibility",
@@ -393,6 +591,505 @@
 					}
 				],
 				"help": "Default: public."
+			},
+			{
+				"name": "isReshareDisabledByAuthor",
+				"type": "boolean",
+				"label": "Disable reshares",
+				"help": "Stop others from resharing the post."
+			},
+			{
+				"name": "articleTitle",
+				"type": "text",
+				"label": "Link preview title",
+				"help": "Link preview title. Requires `linkUrl`."
+			},
+			{
+				"name": "articleDescription",
+				"type": "text",
+				"label": "Link preview description",
+				"help": "Link preview description. Requires `linkUrl`."
+			},
+			{
+				"name": "videoTitle",
+				"type": "text",
+				"label": "Video title",
+				"help": "Video title. Requires a video."
+			}
+		]
+	},
+	{
+		"name": "threads",
+		"type": "collection",
+		"label": "Threads options",
+		"help": "Used when a target includes Threads.",
+		"spec": [
+			{
+				"name": "text",
+				"type": "text",
+				"label": "Text",
+				"multiline": true,
+				"help": "Text for this platform instead of the post's `text`."
+			},
+			{
+				"name": "firstComment",
+				"type": "text",
+				"label": "First comment",
+				"help": "First comment for this platform instead of the post's `firstComment`; `\"\"` posts none here."
+			},
+			{
+				"name": "thread",
+				"type": "array",
+				"label": "Thread",
+				"validate": {
+					"maxItems": 25
+				},
+				"help": "This platform's thread instead of `thread`; `[]` for none. Each item replies to the one before. Not with a first comment. To send `[]`, use the JSON field.",
+				"spec": [
+					{
+						"name": "text",
+						"type": "text",
+						"label": "Text",
+						"multiline": true,
+						"help": "Item text. Default empty."
+					},
+					{
+						"name": "media",
+						"type": "array",
+						"label": "Media",
+						"validate": {
+							"maxItems": 20
+						},
+						"help": "Item media. Default none.",
+						"spec": [
+							{
+								"name": "url",
+								"type": "url",
+								"label": "URL",
+								"required": true,
+								"help": "Public https URL."
+							},
+							{
+								"name": "type",
+								"type": "select",
+								"label": "Type",
+								"required": true,
+								"options": [
+									{
+										"label": "Image",
+										"value": "image"
+									},
+									{
+										"label": "Video",
+										"value": "video"
+									}
+								]
+							},
+							{
+								"name": "altText",
+								"type": "text",
+								"label": "Alt text",
+								"validate": {
+									"max": 4086
+								},
+								"help": "Image description for screen readers."
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "twitter",
+		"type": "collection",
+		"label": "X options",
+		"help": "Used when a target includes X.",
+		"spec": [
+			{
+				"name": "text",
+				"type": "text",
+				"label": "Text",
+				"multiline": true,
+				"help": "Text for this platform instead of the post's `text`."
+			},
+			{
+				"name": "firstComment",
+				"type": "text",
+				"label": "First comment",
+				"help": "First comment for this platform instead of the post's `firstComment`; `\"\"` posts none here."
+			},
+			{
+				"name": "thread",
+				"type": "array",
+				"label": "Thread",
+				"validate": {
+					"maxItems": 25
+				},
+				"help": "This platform's thread instead of `thread`; `[]` for none. Each item replies to the one before. Not with a first comment. To send `[]`, use the JSON field.",
+				"spec": [
+					{
+						"name": "text",
+						"type": "text",
+						"label": "Text",
+						"multiline": true,
+						"help": "Item text. Default empty."
+					},
+					{
+						"name": "media",
+						"type": "array",
+						"label": "Media",
+						"validate": {
+							"maxItems": 20
+						},
+						"help": "Item media. Default none.",
+						"spec": [
+							{
+								"name": "url",
+								"type": "url",
+								"label": "URL",
+								"required": true,
+								"help": "Public https URL."
+							},
+							{
+								"name": "type",
+								"type": "select",
+								"label": "Type",
+								"required": true,
+								"options": [
+									{
+										"label": "Image",
+										"value": "image"
+									},
+									{
+										"label": "Video",
+										"value": "video"
+									}
+								]
+							},
+							{
+								"name": "altText",
+								"type": "text",
+								"label": "Alt text",
+								"validate": {
+									"max": 4086
+								},
+								"help": "Image description for screen readers."
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "bluesky",
+		"type": "collection",
+		"label": "Bluesky options",
+		"help": "Used when a target includes Bluesky.",
+		"spec": [
+			{
+				"name": "text",
+				"type": "text",
+				"label": "Text",
+				"multiline": true,
+				"help": "Text for this platform instead of the post's `text`."
+			},
+			{
+				"name": "firstComment",
+				"type": "text",
+				"label": "First comment",
+				"help": "First comment for this platform instead of the post's `firstComment`; `\"\"` posts none here."
+			},
+			{
+				"name": "thread",
+				"type": "array",
+				"label": "Thread",
+				"validate": {
+					"maxItems": 25
+				},
+				"help": "This platform's thread instead of `thread`; `[]` for none. Each item replies to the one before. Not with a first comment. To send `[]`, use the JSON field.",
+				"spec": [
+					{
+						"name": "text",
+						"type": "text",
+						"label": "Text",
+						"multiline": true,
+						"help": "Item text. Default empty."
+					},
+					{
+						"name": "media",
+						"type": "array",
+						"label": "Media",
+						"validate": {
+							"maxItems": 20
+						},
+						"help": "Item media. Default none.",
+						"spec": [
+							{
+								"name": "url",
+								"type": "url",
+								"label": "URL",
+								"required": true,
+								"help": "Public https URL."
+							},
+							{
+								"name": "type",
+								"type": "select",
+								"label": "Type",
+								"required": true,
+								"options": [
+									{
+										"label": "Image",
+										"value": "image"
+									},
+									{
+										"label": "Video",
+										"value": "video"
+									}
+								]
+							},
+							{
+								"name": "altText",
+								"type": "text",
+								"label": "Alt text",
+								"validate": {
+									"max": 4086
+								},
+								"help": "Image description for screen readers."
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "discord",
+		"type": "collection",
+		"label": "Discord options",
+		"help": "Used when a target includes Discord.",
+		"spec": [
+			{
+				"name": "text",
+				"type": "text",
+				"label": "Text",
+				"multiline": true,
+				"help": "Text for this platform instead of the post's `text`."
+			},
+			{
+				"name": "embeds",
+				"type": "array",
+				"label": "Embeds",
+				"validate": {
+					"maxItems": 10
+				},
+				"help": "Rich embeds under the message. Needs a title, description, image or fields; all embeds together at most 6000 characters.",
+				"spec": [
+					{
+						"name": "title",
+						"type": "text",
+						"label": "Title",
+						"validate": {
+							"max": 256
+						},
+						"help": "Embed title."
+					},
+					{
+						"name": "description",
+						"type": "text",
+						"label": "Description",
+						"multiline": true,
+						"validate": {
+							"max": 4096
+						},
+						"help": "Embed text."
+					},
+					{
+						"name": "url",
+						"type": "url",
+						"label": "Title link"
+					},
+					{
+						"name": "color",
+						"type": "text",
+						"label": "Color",
+						"validate": {
+							"pattern": "^#[0-9a-fA-F]{6}$"
+						},
+						"help": "Stripe color, `#RRGGBB`."
+					},
+					{
+						"name": "imageUrl",
+						"type": "url",
+						"label": "Image URL",
+						"help": "Image under the embed (Discord fetches it)."
+					},
+					{
+						"name": "fields",
+						"type": "array",
+						"label": "Fields",
+						"validate": {
+							"maxItems": 25
+						},
+						"help": "Name and value pairs.",
+						"spec": [
+							{
+								"name": "name",
+								"type": "text",
+								"label": "Name",
+								"required": true,
+								"validate": {
+									"max": 256
+								}
+							},
+							{
+								"name": "value",
+								"type": "text",
+								"label": "Value",
+								"required": true,
+								"validate": {
+									"max": 1024
+								}
+							},
+							{
+								"name": "inline",
+								"type": "boolean",
+								"label": "Inline",
+								"help": "Side by side with other inline fields."
+							}
+						]
+					}
+				]
+			},
+			{
+				"name": "username",
+				"type": "text",
+				"label": "Sender name",
+				"help": "Sender name instead of the webhook's.",
+				"validate": {
+					"max": 80
+				}
+			},
+			{
+				"name": "avatarUrl",
+				"type": "url",
+				"label": "Sender avatar URL",
+				"help": "Sender avatar instead of the webhook's."
+			},
+			{
+				"name": "threadName",
+				"type": "text",
+				"label": "Forum post title",
+				"help": "Title of a new forum-channel post; required in forum channels, refused elsewhere.",
+				"validate": {
+					"max": 100
+				}
+			},
+			{
+				"name": "poll",
+				"type": "collection",
+				"label": "Poll",
+				"help": "A poll; it cannot be edited later.",
+				"spec": [
+					{
+						"name": "question",
+						"type": "text",
+						"label": "Question",
+						"required": true,
+						"validate": {
+							"max": 300
+						}
+					},
+					{
+						"name": "answers",
+						"type": "array",
+						"label": "Answers",
+						"required": true,
+						"validate": {
+							"minItems": 2,
+							"maxItems": 10
+						},
+						"spec": {
+							"type": "text",
+							"label": "Answer",
+							"validate": {
+								"max": 55
+							}
+						}
+					},
+					{
+						"name": "durationHours",
+						"type": "uinteger",
+						"label": "Duration (hours)",
+						"validate": {
+							"min": 1,
+							"max": 768
+						},
+						"help": "Default 24."
+					},
+					{
+						"name": "allowMultiselect",
+						"type": "boolean",
+						"label": "Allow several answers",
+						"help": "Default: no."
+					}
+				]
+			}
+		]
+	},
+	{
+		"name": "telegram",
+		"type": "collection",
+		"label": "Telegram options",
+		"help": "Used when a target includes Telegram.",
+		"spec": [
+			{
+				"name": "text",
+				"type": "text",
+				"label": "Text",
+				"multiline": true,
+				"help": "Text for this platform instead of the post's `text`."
+			},
+			{
+				"name": "parseMode",
+				"type": "select",
+				"label": "Parse mode",
+				"options": [
+					{
+						"label": "MarkdownV2",
+						"value": "MarkdownV2"
+					},
+					{
+						"label": "HTML",
+						"value": "HTML"
+					}
+				],
+				"help": "Format the text with Telegram's rules (escape plain characters); omit for plain text."
+			},
+			{
+				"name": "disableNotification",
+				"type": "boolean",
+				"label": "Send silently",
+				"help": "Send silently."
+			},
+			{
+				"name": "protectContent",
+				"type": "boolean",
+				"label": "Protect content",
+				"help": "No forwarding or saving."
+			},
+			{
+				"name": "disableLinkPreview",
+				"type": "boolean",
+				"label": "Disable link preview",
+				"help": "No link preview."
+			},
+			{
+				"name": "sendAsDocument",
+				"type": "boolean",
+				"label": "Send media as files",
+				"help": "Send media as files, not recompressed."
 			}
 		]
 	},
@@ -411,13 +1108,57 @@
 		"validate": {
 			"maxItems": 25
 		},
-		"help": "Follow-up posts, each a reply to the one before (X, Bluesky, Threads).",
+		"help": "Follow-up posts published right after the post, in order, each a reply to the one before (X, Bluesky, Threads). Every target platform must take a thread; a platform's own **Thread** option overrides it. Not with a first comment on one platform.",
 		"spec": [
 			{
 				"name": "text",
 				"type": "text",
 				"label": "Text",
-				"required": true
+				"multiline": true,
+				"help": "Item text. Default empty."
+			},
+			{
+				"name": "media",
+				"type": "array",
+				"label": "Media",
+				"validate": {
+					"maxItems": 20
+				},
+				"help": "Item media. Default none.",
+				"spec": [
+					{
+						"name": "url",
+						"type": "url",
+						"label": "URL",
+						"required": true,
+						"help": "Public https URL."
+					},
+					{
+						"name": "type",
+						"type": "select",
+						"label": "Type",
+						"required": true,
+						"options": [
+							{
+								"label": "Image",
+								"value": "image"
+							},
+							{
+								"label": "Video",
+								"value": "video"
+							}
+						]
+					},
+					{
+						"name": "altText",
+						"type": "text",
+						"label": "Alt text",
+						"validate": {
+							"max": 4086
+						},
+						"help": "Image description for screen readers."
+					}
+				]
 			}
 		]
 	},
@@ -446,7 +1187,7 @@
 		"type": "text",
 		"label": "Other platform options (JSON)",
 		"advanced": true,
-		"help": "Options the fields above do not cover, as a JSON object keyed by platform, for example `{\"youtube\": {\"title\": \"My video\", \"privacyStatus\": \"public\"}, \"telegram\": {\"disableNotification\": true}}`. A platform's fields above replace its key here. The options are listed at https://ampost.io/docs."
+		"help": "A fallback for options the fields above do not have yet, as a JSON object keyed by platform, for example `{\"telegram\": {\"disableNotification\": true}}`. A platform's fields above replace its key here. The options are listed at https://ampost.io/docs."
 	},
 	{
 		"name": "metadata",
