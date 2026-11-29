@@ -231,6 +231,12 @@
 		"label": "Created at"
 	},
 	{
+		"name": "createdBy",
+		"type": "text",
+		"label": "Created by",
+		"help": "User ID of the workspace member who created the post. It stays the same when someone else edits or publishes it."
+	},
+	{
 		"name": "updatedAt",
 		"type": "date",
 		"label": "Updated at"
