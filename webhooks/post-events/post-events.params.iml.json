@@ -53,6 +53,18 @@
 			{
 				"label": "Edited on one platform",
 				"value": "post.platform.edited"
+			},
+			{
+				"label": "Waiting for approval",
+				"value": "post.approval_requested"
+			},
+			{
+				"label": "Approved",
+				"value": "post.approved"
+			},
+			{
+				"label": "Rejected",
+				"value": "post.rejected"
 			}
 		]
 	}
