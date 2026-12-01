@@ -37,7 +37,7 @@ async function call(method, path, body, type = 'application/json') {
 // Sections are sent as the file's text (JSONC), so the files stay exactly as in git.
 const section = async (path, file) => file && call('PUT', path, await text(file), 'application/jsonc');
 
-const APP_DESCRIPTION = 'Publish, schedule and track social media posts on 11 platforms with one API.';
+const APP_DESCRIPTION = 'Publish, schedule and track social media posts on Instagram, X, YouTube and more with one API.';
 
 if (!app) {
 	const created = await call('POST', '/sdk/apps', {
