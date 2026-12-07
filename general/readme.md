@@ -1,7 +1,7 @@
 # Ampost
 
-Publish and schedule posts on Instagram, Facebook, LinkedIn, TikTok, Threads, X, YouTube, Pinterest,
-Bluesky, Telegram and Discord with one module.
+Publish and schedule posts on Instagram, Facebook, Threads, X, YouTube, Pinterest, Bluesky, Telegram
+and Discord with one module (LinkedIn and TikTok are coming soon).
 
 1. Create an API key in Ampost under Setup → API keys: https://ampost.io/app/settings/api-keys?ref=make
 2. Add an Ampost connection in Make and paste the key.
