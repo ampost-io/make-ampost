@@ -101,6 +101,33 @@
 						"label": "Message"
 					}
 				]
+			},
+			{
+				"name": "xUnits",
+				"type": "collection",
+				"label": "X units",
+				"spec": [
+					{
+						"name": "needed",
+						"type": "number",
+						"label": "Needed"
+					},
+					{
+						"name": "left",
+						"type": "number",
+						"label": "Left"
+					},
+					{
+						"name": "perPeriod",
+						"type": "number",
+						"label": "Per 30 days"
+					},
+					{
+						"name": "resetsAt",
+						"type": "text",
+						"label": "Resets at"
+					}
+				]
 			}
 		]
 	}
