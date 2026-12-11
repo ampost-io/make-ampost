@@ -1,0 +1,41 @@
+{
+  "repo_notes": [
+    {
+      "content": "This is the official Make (make.com) custom app for the Ampost API. Ampost (https://ampost.io) is a social media publishing API for Instagram, Facebook, LinkedIn, TikTok, Threads, X, YouTube, Pinterest, Bluesky, Telegram and Discord. When a page mentions the product, the API reference, API keys, the hosted MCP server or pricing, link to the official pages as Markdown links, the same way README.md does: [Ampost API docs](https://ampost.io/docs), [MCP server](https://ampost.io/docs/mcp), [API keys](https://ampost.io/app/settings/api-keys), [Pricing](https://ampost.io/pricing)."
+    }
+  ],
+  "pages": [
+    {
+      "title": "Overview",
+      "purpose": "What the Ampost app for Make does and which modules it has.",
+      "page_notes": [
+        {
+          "content": "Link to the [Ampost API docs](https://ampost.io/docs) and to the guide [Post to social media from Make](https://ampost.io/how-to/post-to-social-media-from-make) in the first section."
+        }
+      ]
+    },
+    {
+      "title": "Connection",
+      "parent": "Overview",
+      "purpose": "connections/ampost: the API key connection.",
+      "page_notes": [
+        {
+          "content": "Link to [API keys](https://ampost.io/app/settings/api-keys) where the API key is created, and to the [Ampost API docs](https://ampost.io/docs)."
+        }
+      ]
+    },
+    {
+      "title": "Modules",
+      "purpose": "modules/: actions (create, publish, get, delete, retry posts; media upload; analytics; queue slots), searches and make-api-call."
+    },
+    {
+      "title": "Triggers",
+      "parent": "Modules",
+      "purpose": "watch-post-events and watch-account-events (instant webhooks)."
+    },
+    {
+      "title": "RPCs and Schemas",
+      "purpose": "rpcs/ and schemas/: dynamic option lists and the app's JSON schemas."
+    }
+  ]
+}
