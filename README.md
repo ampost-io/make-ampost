@@ -2,8 +2,8 @@
 
 The source of the Ampost custom app for [Make](https://www.make.com), plus ready-made scenario
 templates. With the [Ampost API](https://ampost.io/docs?ref=github), a Make scenario can publish,
-schedule and track posts on Instagram, Facebook, Threads, X, YouTube, Pinterest, Bluesky, Telegram
-and Discord (LinkedIn and TikTok are coming soon).
+schedule and track posts on Instagram, Facebook, Threads, TikTok, X, YouTube, Pinterest, Bluesky,
+Telegram and Discord (LinkedIn is coming soon).
 
 - **The app** (`makecomapp.json` and its folders): 17 modules, two pickers and two instant
   triggers, in the local-development layout of Make's
