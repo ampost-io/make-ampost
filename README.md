@@ -27,7 +27,7 @@ Step-by-step guide: [Post to social media from Make](https://ampost.io/how-to/po
 | | Retry a failed post | action | `POST /api/posts/{id}/retry` |
 | | Edit a published post | action | `POST /api/posts/{id}/edit-published`: replaces the text (Instagram, Threads, TikTok, Bluesky and X keep theirs, with a notice) |
 | | Unpublish a post | action | `POST /api/posts/{id}/unpublish`: deletes a published post from the platforms (Instagram and TikTok keep it, with a notice) |
-| | Delete a post | action | `DELETE /api/posts/{id}` |
+| | Discard an unpublished post | action | `DELETE /api/posts/{id}`: a draft, scheduled or failed post; it stays readable with the status discarded |
 | Media | Upload a media file | action | `POST /api/media/uploads`, then the file goes straight to storage; returns the upload and the URL for Create a post |
 | Accounts | List accounts | search | `GET /api/accounts` |
 | | List platform sets | search | `GET /api/platform-sets` |

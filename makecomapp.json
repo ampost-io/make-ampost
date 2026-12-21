@@ -146,7 +146,7 @@
 				}
 			},
 			"deletePost": {
-				"label": "Delete a post",
+				"label": "Discard an unpublished post",
 				"description": "Discards a post that is not published yet. It stays readable with the status discarded.",
 				"moduleType": "action",
 				"actionCrud": "delete",

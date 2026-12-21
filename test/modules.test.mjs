@@ -77,7 +77,7 @@ function defaultFixtures() {
     posts_list: () => page([sample("listPosts")]),
     posts_publish: () => sample("publishPost"),
     posts_retry: () => sample("retryPost"),
-    posts_delete: () => sample("deletePost"),
+    posts_discard: () => sample("deletePost"),
     posts_unpublish: () => sample("unpublishPost"),
     posts_edit_published: () => sample("editPublishedPost"),
     media_upload_create: () => uploadCreated,
@@ -314,7 +314,7 @@ describe("post modules", () => {
     assertInterfaceCovers("retryPost", some.bundles[0]);
   });
 
-  it("Delete a post", async () => {
+  it("Discard an unpublished post (module id deletePost, kept for existing scenarios)", async () => {
     const { bundles, calls } = await run("deletePost", { postId: POST_ID });
     assert.equal(calls[0].method, "DELETE");
     assert.equal(calls[0].url, `https://api.ampost.io/api/posts/${POST_ID}`);
