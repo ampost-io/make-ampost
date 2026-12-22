@@ -448,6 +448,15 @@ describe("account, queue and analytics modules", () => {
     assert.deepEqual(bundles, [sample("listFollowers")]);
     assertInterfaceCovers("listFollowers", bundles[0]);
   });
+
+  it("the platform filter does not offer LinkedIn, which has no analytics", () => {
+    const offered = (id) => component("module", id).mappableParams.find((p) => p.name === "platform").options.map((o) => o.value);
+    assert.ok(offered("listAccounts").includes("linkedin"));
+    for (const id of ["listPostAnalytics", "getAnalyticsOverview", "listFollowers"]) {
+      assert.ok(offered(id).includes("instagram"), id);
+      assert.ok(!offered(id).includes("linkedin"), id);
+    }
+  });
 });
 
 describe("review rules (Make #2380383)", () => {
