@@ -13,6 +13,8 @@ Telegram and Discord.
 
 Step-by-step guide: [Post to social media from Make](https://ampost.io/how-to/post-to-social-media-from-make?ref=github).
 
+[Facts](https://ampost.io/facts?ref=github): prices, limits and supported networks.
+
 ## What the app does
 
 | Group | Module | Type | API |
