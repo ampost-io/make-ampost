@@ -456,7 +456,7 @@
 				"name": "userTags",
 				"type": "array",
 				"label": "User tags",
-				"help": "People tagged, up to 20 per media item (`mediaIndex`, default 0). `x`, `y` (0-1 from top left) required on images, optional on stories, none on reels.",
+				"help": "People tagged, up to 20 per media item (`mediaIndex`, default 0). `x`, `y` (0-1 from top left) required on images, optional on stories, none on videos (reels, carousel videos).",
 				"spec": [
 					{
 						"name": "username",
